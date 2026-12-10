@@ -1,0 +1,16 @@
+# Servicio systemd para la API en EC2: arranca con la máquina y se reinicia si falla.
+# Copiar a /etc/systemd/system/levelup-api.service (lo hace setup-ec2.sh).
+[Unit]
+Description=LEVEL/UP API (Spring Boot)
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/levelup
+EnvironmentFile=/opt/levelup/levelup.env
+ExecStart=/usr/bin/java -jar /opt/levelup/levelup-backend.jar
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
