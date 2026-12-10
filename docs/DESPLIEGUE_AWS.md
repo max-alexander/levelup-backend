@@ -24,7 +24,7 @@ Como el frontend y la API quedan en el mismo dominio, el frontend se compila con
    - Security group: permitir **SSH (22)** desde *My IP* y **HTTP (80)** desde *Anywhere*.
 3. Copiar la **IP pública** de la instancia.
 
-> En el Learner Lab la IP pública cambia cada vez que se detiene y vuelve a iniciar el laboratorio. Si cambia, vuelve a compilar el frontend no es necesario (usa `/api`), pero sí actualiza `CORS_ORIGINS` en `/opt/levelup/levelup.env` si usas el frontend local contra la nube.
+> En el Learner Lab la IP pública cambia cada vez que se detiene y vuelve a iniciar el laboratorio. No hace falta recompilar el frontend (usa `/api`), pero sí conviene actualizar `CORS_ORIGINS` en `/opt/levelup/levelup.env` si usas el frontend local contra la nube.
 
 ## 2. Generar los artefactos (en tu computador)
 
