@@ -23,6 +23,8 @@ git clone --depth 1 https://github.com/max-alexander/levelup-backend.git
 git clone --depth 1 https://github.com/max-alexander/levelup-react.git
 
 echo ">> Compilando backend"
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+export PATH="$JAVA_HOME/bin:$PATH"
 (cd levelup-backend && mvn -q -B clean package -DskipTests)
 cp levelup-backend/target/levelup-backend-*.jar ~/levelup-backend.jar
 rm -rf ~/deploy && cp -r levelup-backend/deploy ~/deploy
