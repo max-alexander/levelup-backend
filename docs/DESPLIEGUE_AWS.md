@@ -13,6 +13,20 @@ Navegador ──HTTP:80──▶ Nginx ──▶ /            → /var/www/level
 
 Como el frontend y la API quedan en el mismo dominio, el frontend se compila con `VITE_API_URL=/api` y no hay problemas de CORS.
 
+## Opción rápida: un solo comando (usada en la entrega)
+
+1. Learner Lab → **Start Lab** → **AWS** → abrir **CloudShell**.
+2. Crear un security group con los puertos 80 y 22 abiertos y lanzar una instancia Ubuntu 24.04 (`t3.small`, 16 GB, key `vockey`).
+3. Conectarse (`aws ec2-instance-connect ssh --instance-id ID --os-user ubuntu`) y ejecutar:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/max-alexander/levelup-backend/main/deploy/instalar-desde-github.sh | bash
+```
+
+El script clona ambos repositorios, compila backend (Java 17) y frontend (`VITE_API_URL=/api`) y luego ejecuta `setup-ec2.sh`. Tarda unos 6 minutos.
+
+## Opción manual
+
 ## 1. Crear la instancia
 
 1. Entrar al Learner Lab → **Start Lab** → cuando el círculo esté verde, abrir **AWS**.
